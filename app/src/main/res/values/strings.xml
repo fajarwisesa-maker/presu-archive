@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">NextBatch</string>
+    <string name="tagline">Every batch builds something.\nKeep it for the next one.</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading…</string>
+    <string name="error_network">No internet connection. Please try again.</string>
+    <string name="error_generic">Something went wrong: %1$s</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to browse and archive campus projects.</string>
+    <string name="email">Campus email</string>
+    <string name="password">Password</string>
+    <string name="remember_email">Remember my email</string>
+    <string name="login">Log in</string>
+    <string name="no_account">New to NextBatch?</string>
+    <string name="create_account_link">Create an account</string>
+    <string name="error_login_failed">Email or password is incorrect.</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Tell us who you are so the next batch knows who built what.</string>
+    <string name="full_name">Full name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="study_program">Study program</string>
+    <string name="i_am">I am a</string>
+    <string name="role_student">Student</string>
+    <string name="role_alumni">Alumni</string>
+    <string name="current_semester">Current semester</string>
+    <string name="last_semester">Last semester taken</string>
+    <string name="semester_value">Semester %1$d</string>
+    <string name="agree_terms">I agree that projects I mark as public can be seen by other students.</string>
+    <string name="register">Create account</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="login_link">Log in</string>
+    <string name="error_name">Please enter your full name (at least 3 letters).</string>
+    <string name="error_email">Please enter a valid email address.</string>
+    <string name="error_password">Password must be at least 6 characters.</string>
+    <string name="error_confirm">Passwords do not match.</string>
+    <string name="error_program">Please choose your study program.</string>
+    <string name="error_role">Please choose Student or Alumni.</string>
+    <string name="error_terms">Please accept the terms to continue.</string>
+    <string name="error_email_used">This email is already registered. Try logging in.</string>
+    <string name="welcome_user">Welcome to NextBatch, %1$s!</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Explore</string>
+    <string name="nav_mine">My Projects</string>
+    <string name="nav_profile">Profile</string>
+    <string name="new_project">New project</string>
+
+    <!-- Explore -->
+    <string name="hello_user">Hi, %1$s</string>
+    <string name="explore_title">Projects from every batch</string>
+    <string name="search_hint">Search title, course, or maker</string>
+    <string name="category_all">All</string>
+    <plurals name="project_count">
+        <item quantity="one">%1$d project</item>
+        <item quantity="other">%1$d projects</item>
+    </plurals>
+    <string name="empty_explore_title">No projects here yet</string>
+    <string name="empty_explore_body">Be the first to share a project with the next batch.</string>
+    <string name="empty_search_title">Nothing matches your search</string>
+    <string name="empty_search_body">Try another word or pick a different category.</string>
+
+    <!-- My projects -->
+    <string name="mine_overline">Your archive</string>
+    <string name="mine_title">My projects</string>
+    <string name="mine_summary">%1$d total · %2$d public · %3$d private</string>
+    <string name="filter_all">All</string>
+    <string name="filter_public">Public</string>
+    <string name="filter_private">Private</string>
+    <string name="empty_mine_title">Your archive is empty</string>
+    <string name="empty_mine_body">Store your first project — a class assignment, a product, a competition entry. Anything you built.</string>
+    <string name="add_first_project">Add my first project</string>
+
+    <!-- Project card -->
+    <string name="by_owner">by %1$s</string>
+    <string name="team_of">%1$d</string>
+    <string name="private_label">Private</string>
+    <string name="public_label">Public</string>
+    <string name="award_label">Award</string>
+
+    <!-- Add / edit -->
+    <string name="add_title">New project</string>
+    <string name="edit_title">Edit project</string>
+    <string name="section_basics">Basics</string>
+    <string name="section_details">Details</string>
+    <string name="section_resources">For the next batch</string>
+    <string name="project_title">Project title</string>
+    <string name="project_description">Short description</string>
+    <string name="project_category">Category</string>
+    <string name="project_course">Course or occasion</string>
+    <string name="project_course_helper">e.g. Entrepreneurship class, PKM 2025, Hackathon</string>
+    <string name="project_year">Year</string>
+    <string name="project_stage">How far did it get?</string>
+    <string name="stage_idea">Idea</string>
+    <string name="stage_prototype">Prototype</string>
+    <string name="stage_finished">Finished</string>
+    <string name="team_size">Team size</string>
+    <string name="team_size_value">%1$d people</string>
+    <string name="team_size_solo">Solo project</string>
+    <string name="won_competition">This project won a competition or award</string>
+    <string name="make_public">Make this project public</string>
+    <string name="make_public_helper">Public projects appear in Explore for every student.</string>
+    <string name="project_link">Link (Drive, GitHub, Instagram…)</string>
+    <string name="project_notes">Notes for the next batch</string>
+    <string name="project_notes_helper">What worked, what you would do differently, who to contact.</string>
+    <string name="save_project">Save project</string>
+    <string name="error_title">Please enter a title (at least 3 characters).</string>
+    <string name="error_description">Please describe the project (at least 10 characters).</string>
+    <string name="error_category">Please choose a category.</string>
+    <string name="error_year">Enter a year between 2000 and %1$d.</string>
+    <string name="error_stage">Please choose how far the project got.</string>
+    <string name="error_link">This link doesn\'t look right.</string>
+    <string name="saved_project">Project saved</string>
+    <string name="updated_project">Project updated</string>
+
+    <!-- Detail -->
+    <string name="detail_stage">Stage</string>
+    <string name="detail_team">Team</string>
+    <string name="detail_year">Year</string>
+    <string name="detail_about">About this project</string>
+    <string name="detail_course">Course or occasion</string>
+    <string name="detail_notes">Notes for the next batch</string>
+    <string name="detail_no_notes">The maker didn\'t leave notes for this project.</string>
+    <string name="detail_meta">by %1$s · %2$s</string>
+    <string name="open_link">Open link</string>
+    <string name="share">Share</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete this project?</string>
+    <string name="delete_body">\"%1$s\" will be removed from NextBatch. This can\'t be undone.</string>
+    <string name="deleted_project">Project deleted</string>
+    <string name="no_link">No link was added</string>
+    <string name="no_app_for_link">No app can open this link.</string>
+    <string name="share_text">Check out \"%1$s\" (%2$s) by %3$s on NextBatch.\n\n%4$s</string>
+    <string name="share_chooser">Share project via</string>
+    <string name="project_not_found">This project no longer exists.</string>
+
+    <!-- Profile -->
+    <string name="profile_role_semester">%1$s · Semester %2$d</string>
+    <string name="stat_total">Projects</string>
+    <string name="stat_public">Public</string>
+    <string name="stat_awards">Awards</string>
+    <string name="by_category">Projects by category</string>
+    <string name="no_projects_yet">Add a project to see your stats here.</string>
+    <string name="logout">Log out</string>
+    <string name="logout_title">Log out of NextBatch?</string>
+    <string name="logout_body">You can log back in any time with your email and password.</string>
+    <string name="about_app">NextBatch keeps every batch\'s projects so the next batch can learn from them.</string>
+</resources>
