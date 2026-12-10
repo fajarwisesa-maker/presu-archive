@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spinner box that matches the outlined text fields, with a dropdown arrow on the right -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/surface" />
+            <stroke android:width="1dp" android:color="@color/text_hint" />
+            <corners android:radius="@dimen/corner_field" />
+        </shape>
+    </item>
+    <item
+        android:width="24dp"
+        android:height="24dp"
+        android:drawable="@drawable/ic_spinner_arrow"
+        android:end="14dp"
+        android:gravity="end|center_vertical" />
+</layer-list>

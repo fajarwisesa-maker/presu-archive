@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spinner items. Index 0 is a hint, not a real choice. -->
+    <string-array name="study_programs">
+        <item>Choose your study program</item>
+        <item>Informatics</item>
+        <item>Information Systems</item>
+        <item>Computer Science</item>
+        <item>Electrical Engineering</item>
+        <item>Industrial Engineering</item>
+        <item>Food Technology</item>
+        <item>Business Management</item>
+        <item>Accounting</item>
+        <item>Communication</item>
+        <item>Visual Communication Design</item>
+        <item>Hospitality</item>
+        <item>Psychology</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Must match the names in util/CategoryStyle.java -->
+    <string-array name="project_categories">
+        <item>Choose a category</item>
+        <item>Technology &amp; App</item>
+        <item>IoT &amp; Hardware</item>
+        <item>Food &amp; Beverage</item>
+        <item>Perfume &amp; Beauty</item>
+        <item>Fashion</item>
+        <item>Art &amp; Design</item>
+        <item>Research</item>
+        <item>Social Impact</item>
+        <item>Other</item>
+    </string-array>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="brand_primary">#4338CA</color>
+    <color name="brand_primary_dark">#312E81</color>
+    <color name="brand_primary_light">#E0E7FF</color>
+    <color name="brand_violet">#6D28D9</color>
+    <color name="accent">#F59E0B</color>
+    <color name="accent_light">#FEF3C7</color>
+    <color name="accent_dark">#92400E</color>
+
+    <!-- Neutrals -->
+    <color name="bg">#F6F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#17172B</color>
+    <color name="text_secondary">#6B6B80</color>
+    <color name="text_hint">#9A9AAE</color>
+    <color name="outline">#DCDCE8</color>
+    <color name="outline_light">#ECECF4</color>
+    <color name="error">#DC2626</color>
+    <color name="error_light">#FEE2E2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+
+    <!-- Category colors: strong + soft -->
+    <color name="cat_tech">#2563EB</color>
+    <color name="cat_tech_soft">#DBEAFE</color>
+    <color name="cat_iot">#0891B2</color>
+    <color name="cat_iot_soft">#CFFAFE</color>
+    <color name="cat_fnb">#EA580C</color>
+    <color name="cat_fnb_soft">#FFEDD5</color>
+    <color name="cat_beauty">#DB2777</color>
+    <color name="cat_beauty_soft">#FCE7F3</color>
+    <color name="cat_fashion">#9333EA</color>
+    <color name="cat_fashion_soft">#F3E8FF</color>
+    <color name="cat_art">#E11D48</color>
+    <color name="cat_art_soft">#FFE4E6</color>
+    <color name="cat_research">#0F766E</color>
+    <color name="cat_research_soft">#CCFBF1</color>
+    <color name="cat_social">#16A34A</color>
+    <color name="cat_social_soft">#DCFCE7</color>
+    <color name="cat_other">#475569</color>
+    <color name="cat_other_soft">#E2E8F0</color>
+</resources>

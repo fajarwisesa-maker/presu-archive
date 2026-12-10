@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A user can only read and write their own profile.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /projects/{projectId} {
+      // Signed-in users can read public projects and their own private ones.
+      // (resource == null lets the app notice that a project was deleted.)
+      allow read: if request.auth != null
+        && (resource == null
+            || resource.data.publicProject == true
+            || resource.data.ownerUid == request.auth.uid);
+
+      // You can only create a project that is owned by you.
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      // Only the owner can edit (and cannot hand the project to someone else) or delete.
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

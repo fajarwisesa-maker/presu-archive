@@ -1,0 +1,39 @@
+<resources>
+    <!-- Base application theme (Material 3, light only for a consistent look). -->
+    <style name="Base.Theme.NextBatch" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/brand_primary_dark</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/brand_primary_light</item>
+        <item name="colorOnSecondaryContainer">@color/brand_primary_dark</item>
+        <item name="colorTertiary">@color/accent</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_light</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:windowBackground">@color/bg</item>
+
+        <item name="textInputStyle">@style/Widget.NextBatch.TextInput</item>
+        <item name="materialButtonStyle">@style/Widget.NextBatch.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.NextBatch.Card</item>
+    </style>
+
+    <style name="Theme.NextBatch" parent="Base.Theme.NextBatch" />
+
+    <!-- Splash: brand colored window so there is no white flash on launch -->
+    <style name="Theme.NextBatch.Splash" parent="Theme.NextBatch">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+</resources>
