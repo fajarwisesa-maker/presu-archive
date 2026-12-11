@@ -66,17 +66,19 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Text.PresU.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+    <style name="Text.PresU.Headline" parent="">
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:textSize">28sp</item>
         <item name="fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:fontFamily">@font/space_grotesk_bold</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 
-    <style name="Text.PresU.Title" parent="TextAppearance.Material3.TitleMedium">
+    <style name="Text.PresU.Title" parent="">
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:textSize">18sp</item>
         <item name="fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:fontFamily">@font/space_grotesk_bold</item>
     </style>
 
     <style name="Text.PresU.Body" parent="TextAppearance.Material3.BodyMedium">
@@ -89,11 +91,11 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Text.PresU.Overline" parent="TextAppearance.Material3.LabelSmall">
+    <style name="Text.PresU.Overline" parent="">
         <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:fontFamily">@font/space_grotesk_bold</item>
-        <item name="fontFamily">@font/space_grotesk_bold</item>
         <item name="android:textSize">12sp</item>
+        <item name="fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:fontFamily">@font/space_grotesk_bold</item>
         <item name="android:letterSpacing">0.1</item>
         <item name="android:textAllCaps">true</item>
     </style>
