@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Spinner items. Index 0 is a hint, not a real choice. -->
+    <!-- Spinner items. Index 0 is a hint, not a real choice.
+         President University undergraduate programs (president.ac.id/academic/undergraduate), by faculty. -->
     <string-array name="study_programs">
         <item>Choose your study program</item>
+        <!-- Faculty of Business -->
+        <item>Accounting</item>
+        <item>Business Administration</item>
+        <item>Management</item>
+        <item>Actuarial Science</item>
+        <item>Agribusiness</item>
+        <!-- Faculty of Artificial Intelligence and Smart Manufacturing -->
         <item>Informatics</item>
-        <item>Information Systems</item>
-        <item>Computer Science</item>
+        <item>Information System</item>
+        <!-- Faculty of Engineering -->
+        <item>Mechanical Engineering</item>
         <item>Electrical Engineering</item>
         <item>Industrial Engineering</item>
-        <item>Food Technology</item>
-        <item>Business Management</item>
-        <item>Accounting</item>
+        <item>Environmental Engineering</item>
+        <item>Civil Engineering</item>
+        <!-- Faculty of Social Science and Education -->
+        <item>International Relations</item>
         <item>Communication</item>
+        <item>Elementary Teacher Education</item>
+        <!-- Faculty of Law -->
+        <item>Law</item>
+        <!-- Faculty of Medicine -->
+        <item>Medicine</item>
+        <!-- Faculty of Art, Design, and Architecture -->
+        <item>Interior Design</item>
+        <item>Architecture</item>
         <item>Visual Communication Design</item>
-        <item>Hospitality</item>
-        <item>Psychology</item>
-        <item>Other</item>
     </string-array>
 
     <!-- Must match the names in util/CategoryStyle.java -->
