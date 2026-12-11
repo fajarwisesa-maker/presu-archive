@@ -19,14 +19,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/mine_overline"
-            android:textAppearance="@style/Text.PresU.Overline" />
+            style="@style/Text.PresU.Overline" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/mine_title"
-            android:textAppearance="@style/Text.PresU.Headline"
+            style="@style/Text.PresU.Headline"
             android:textSize="26sp" />
 
         <TextView

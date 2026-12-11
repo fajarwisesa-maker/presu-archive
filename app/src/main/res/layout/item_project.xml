@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -17,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:textAppearance="@style/Text.PresU.Overline"
+            style="@style/Text.PresU.Overline"
             tools:text="Class of 2026" />
 
         <View
@@ -39,7 +40,7 @@
             android:id="@+id/txtYearShort"
             android:layout_width="56dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/space_grotesk_bold"
+            app:fontFamily="@font/space_grotesk_bold"
             android:includeFontPadding="false"
             android:textColor="@color/blue"
             android:textSize="30sp"
@@ -84,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:ellipsize="end"
-                android:fontFamily="@font/space_grotesk_bold"
+                app:fontFamily="@font/space_grotesk_bold"
                 android:maxLines="2"
                 android:textColor="@color/text_primary"
                 android:textSize="19sp"

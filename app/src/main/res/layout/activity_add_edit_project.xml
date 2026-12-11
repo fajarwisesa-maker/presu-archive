@@ -41,7 +41,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
                         android:text="@string/section_basics"
-                        android:textAppearance="@style/Text.PresU.Overline" />
+                        style="@style/Text.PresU.Overline" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutTitle"
@@ -162,7 +162,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/section_details"
-                        android:textAppearance="@style/Text.PresU.Overline" />
+                        style="@style/Text.PresU.Overline" />
 
                     <TextView
                         style="@style/FormLabel"
@@ -270,7 +270,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
                         android:text="@string/section_resources"
-                        android:textAppearance="@style/Text.PresU.Overline" />
+                        style="@style/Text.PresU.Overline" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutLink"
