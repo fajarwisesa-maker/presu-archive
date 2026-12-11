@@ -1,6 +1,7 @@
 package com.example.nextbatch;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.AdapterView;
@@ -172,17 +173,20 @@ public class AddEditProjectActivity extends BaseActivity {
             return;
         }
 
-        setLoading(true);
+        // Firestore saves the change on the phone first and uploads it in the background.
+        // We don't wait for the server, so saving is instant even on a slow or offline
+        // connection; the lists show the new data right away through their listeners.
+        // A rejected write (e.g. security rules) is only logged, because this screen is closed by then.
         if (projectId == null) {
             String ownerName = Prefs.getUserName(this);
             if (ownerName.isEmpty()) ownerName = user.getEmail();
             repository.addProject(project, user.getUid(), ownerName)
-                    .addOnSuccessListener(ref -> done(R.string.saved_project))
-                    .addOnFailureListener(this::showError);
+                    .addOnFailureListener(e -> Log.e(LIFECYCLE_TAG, "Add project failed", e));
+            done(R.string.saved_project);
         } else {
             repository.updateProject(projectId, project)
-                    .addOnSuccessListener(unused -> done(R.string.updated_project))
-                    .addOnFailureListener(this::showError);
+                    .addOnFailureListener(e -> Log.e(LIFECYCLE_TAG, "Update project failed", e));
+            done(R.string.updated_project);
         }
     }
 

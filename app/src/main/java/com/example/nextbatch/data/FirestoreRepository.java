@@ -60,12 +60,14 @@ public class FirestoreRepository {
     // ---------- Projects: write ----------
 
     /** Creates a new project owned by the current user. */
-    public Task<DocumentReference> addProject(ProjectModel project, String ownerUid, String ownerName) {
+    public Task<Void> addProject(ProjectModel project, String ownerUid, String ownerName) {
         Map<String, Object> data = project.toEditableMap();
         data.put("ownerUid", ownerUid);
         data.put("ownerName", ownerName);
         data.put("createdAt", FieldValue.serverTimestamp());
-        return db.collection(PROJECTS).add(data);
+        // document() makes the new id on the phone, so no server round trip is needed.
+        DocumentReference ref = db.collection(PROJECTS).document();
+        return ref.set(data);
     }
 
     /** Updates only the editable fields, so the owner and createdAt never change. */

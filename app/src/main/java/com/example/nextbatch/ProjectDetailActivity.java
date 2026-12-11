@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -224,14 +225,14 @@ public class ProjectDetailActivity extends BaseActivity {
                 .setTitle(R.string.delete_title)
                 .setMessage(getString(R.string.delete_body, project.getTitle()))
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.delete, (dialog, which) ->
-                        repository.deleteProject(projectId)
-                                .addOnSuccessListener(unused -> {
-                                    Toast.makeText(this, R.string.deleted_project, Toast.LENGTH_SHORT).show();
-                                    finish();
-                                })
-                                .addOnFailureListener(e -> Toast.makeText(this,
-                                        FirebaseErrors.message(this, e), Toast.LENGTH_LONG).show()))
+                .setPositiveButton(R.string.delete, (dialog, which) -> {
+                    // Removed on the phone at once, synced to the server in the background.
+                    if (registration != null) registration.remove();
+                    repository.deleteProject(projectId)
+                            .addOnFailureListener(e -> Log.e(LIFECYCLE_TAG, "Delete failed", e));
+                    Toast.makeText(this, R.string.deleted_project, Toast.LENGTH_SHORT).show();
+                    finish();
+                })
                 .show();
     }
 }

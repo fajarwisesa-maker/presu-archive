@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "75019023211",
+    "project_id": "nextbatch-2e48b",
+    "storage_bucket": "nextbatch-2e48b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:75019023211:android:b0957ebd7772d3e867522e",
+        "android_client_info": {
+          "package_name": "com.example.nextbatch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFwAklNI-0jzg118K1wJdVUeHrA9oIcCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
