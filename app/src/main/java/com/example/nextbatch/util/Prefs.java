@@ -3,10 +3,6 @@ package com.example.nextbatch.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/**
- * Small SharedPreferences helper (same idea as the Week 4 Preferences class).
- * Stores simple values only: the remembered email and the logged-in user's name.
- */
 public class Prefs {
     private static final String FILE = "presu_archive_prefs";
     private static final String KEY_REMEMBER = "remember_email";
@@ -40,7 +36,6 @@ public class Prefs {
         return get(context).getString(KEY_NAME, "");
     }
 
-    /** Called on logout. The remembered email is kept on purpose. */
     public static void clearUser(Context context) {
         get(context).edit().remove(KEY_NAME).apply();
     }

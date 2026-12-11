@@ -17,12 +17,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 
-/**
- * Home screen. Holds the bottom navigation and swaps three Fragments in the
- * FragmentContainerView with FragmentManager transactions (Week 3).
- */
 public class MainActivity extends BaseActivity {
-
     private static final String KEY_TAB = "selected_tab";
 
     private BottomNavigationView bottomNav;
@@ -32,7 +27,6 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Not logged in (e.g. session expired) -> back to Login
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
@@ -40,7 +34,7 @@ public class MainActivity extends BaseActivity {
         }
 
         setContentView(R.layout.activity_main);
-        // Pad only the top/sides; the BottomNavigationView handles the bottom inset itself.
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, 0);
@@ -50,7 +44,6 @@ public class MainActivity extends BaseActivity {
         bottomNav = findViewById(R.id.bottomNav);
         fabAdd = findViewById(R.id.fabAdd);
 
-        // Explicit Intent to the form for a new project
         fabAdd.setOnClickListener(v -> openAddProject());
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -61,7 +54,6 @@ public class MainActivity extends BaseActivity {
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_explore);
         } else {
-            // After rotation the FragmentManager restores the fragment itself; only fix the FAB.
             updateFab(savedInstanceState.getInt(KEY_TAB, R.id.nav_explore));
         }
     }
@@ -91,7 +83,6 @@ public class MainActivity extends BaseActivity {
         updateFab(itemId);
     }
 
-    /** The "New project" button is not needed on the Profile tab. */
     private void updateFab(int itemId) {
         fabAdd.setVisibility(itemId == R.id.nav_profile ? View.GONE : View.VISIBLE);
     }
@@ -100,7 +91,6 @@ public class MainActivity extends BaseActivity {
         startActivity(new Intent(this, AddEditProjectActivity.class));
     }
 
-    /** Lets a fragment switch tabs (e.g. the empty state's "Add" button). */
     public void selectTab(int itemId) {
         bottomNav.setSelectedItemId(itemId);
     }

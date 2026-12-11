@@ -10,7 +10,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,12 +29,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.ListenerRegistration;
 
-/**
- * Shows one project. Receives the project id through an Intent extra (Week 2).
- * Uses implicit Intents to open the project link and to share the project.
- */
 public class ProjectDetailActivity extends BaseActivity {
-
     public static final String EXTRA_PROJECT_ID = "extra_project_id";
 
     private final FirestoreRepository repository = new FirestoreRepository();
@@ -43,17 +37,14 @@ public class ProjectDetailActivity extends BaseActivity {
     private String projectId;
     private ProjectModel project;
 
-    private View hero, content, progress;
-    private ImageView imgCategory;
-    private TextView txtCategory, txtTitle, txtMeta, txtVisibility, txtAward, txtDescription,
-            labelCourse, txtCourse;
-    private View tileStage, tileTeam, tileYear;
+    private View content, progress, rowCourse;
+    private TextView txtCategory, txtAward, txtTitle, txtOwner, txtYearBig,
+            txtStage, txtTeam, txtCourse, txtVisibility, txtDescription;
     private Button btnEdit, btnDelete, btnOpenLink;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // The colored hero goes behind the status bar, so use white status bar icons.
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT),
                 SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_project_detail);
@@ -81,27 +72,24 @@ public class ProjectDetailActivity extends BaseActivity {
     }
 
     private void bindViews() {
-        hero = findViewById(R.id.hero);
         content = findViewById(R.id.content);
         progress = findViewById(R.id.progress);
-        imgCategory = findViewById(R.id.imgCategory);
+        rowCourse = findViewById(R.id.rowCourse);
         txtCategory = findViewById(R.id.txtCategory);
-        txtTitle = findViewById(R.id.txtTitle);
-        txtMeta = findViewById(R.id.txtMeta);
-        txtVisibility = findViewById(R.id.txtVisibility);
         txtAward = findViewById(R.id.txtAward);
-        txtDescription = findViewById(R.id.txtDescription);
-        labelCourse = findViewById(R.id.labelCourse);
+        txtTitle = findViewById(R.id.txtTitle);
+        txtOwner = findViewById(R.id.txtOwner);
+        txtYearBig = findViewById(R.id.txtYearBig);
+        txtStage = findViewById(R.id.txtStage);
+        txtTeam = findViewById(R.id.txtTeam);
         txtCourse = findViewById(R.id.txtCourse);
-        tileStage = findViewById(R.id.tileStage);
-        tileTeam = findViewById(R.id.tileTeam);
-        tileYear = findViewById(R.id.tileYear);
+        txtVisibility = findViewById(R.id.txtVisibility);
+        txtDescription = findViewById(R.id.txtDescription);
         btnEdit = findViewById(R.id.btnEdit);
         btnDelete = findViewById(R.id.btnDelete);
         btnOpenLink = findViewById(R.id.btnOpenLink);
     }
 
-    /** Hero reaches the top edge; only its buttons move down below the status bar. */
     private void applyInsets() {
         View heroBar = findViewById(R.id.heroBar);
         View actionBar = findViewById(R.id.actionBar);
@@ -117,7 +105,6 @@ public class ProjectDetailActivity extends BaseActivity {
         });
     }
 
-    // Live updates while visible: after editing, this screen refreshes by itself.
     @Override
     protected void onStart() {
         super.onStart();
@@ -126,7 +113,6 @@ public class ProjectDetailActivity extends BaseActivity {
             @Override
             public void onData(ProjectModel data) {
                 if (data == null) {
-                    // Deleted (by us or elsewhere)
                     finish();
                     return;
                 }
@@ -153,46 +139,32 @@ public class ProjectDetailActivity extends BaseActivity {
         progress.setVisibility(View.GONE);
         content.setVisibility(View.VISIBLE);
 
-        int color = ContextCompat.getColor(this, CategoryStyle.colorRes(p.getCategory()));
-        hero.setBackgroundTintList(ColorStateList.valueOf(color));
-        imgCategory.setImageResource(CategoryStyle.iconRes(p.getCategory()));
         txtCategory.setText(p.getCategory());
-        txtTitle.setText(p.getTitle());
-
-        String when = p.getCourse() == null || p.getCourse().isEmpty()
-                ? String.valueOf(p.getYear()) : p.getCourse();
-        txtMeta.setText(getString(R.string.detail_meta, p.getOwnerName(), when));
-
-        txtVisibility.setText(p.isPublicProject() ? R.string.public_label : R.string.private_label);
+        txtCategory.setTextColor(ContextCompat.getColor(this, CategoryStyle.colorRes(p.getCategory())));
+        txtCategory.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
         txtAward.setVisibility(p.isWonCompetition() ? View.VISIBLE : View.GONE);
 
-        setTile(tileStage, p.getStage(), getString(R.string.detail_stage));
-        setTile(tileTeam, String.valueOf(p.getTeamSize()), getString(R.string.detail_team));
-        setTile(tileYear, String.valueOf(p.getYear()), getString(R.string.detail_year));
+        txtTitle.setText(p.getTitle());
+        txtOwner.setText(getString(R.string.by_owner, p.getOwnerName()));
+        txtYearBig.setText(getString(R.string.year_short, p.getYear() % 100));
 
+        txtStage.setText(p.getStage());
+        txtTeam.setText(getString(R.string.team_size_value, p.getTeamSize()));
+        rowCourse.setVisibility(TextUtils.isEmpty(p.getCourse()) ? View.GONE : View.VISIBLE);
+        txtCourse.setText(p.getCourse());
+        txtVisibility.setText(p.isPublicProject() ? R.string.public_label : R.string.private_label);
         txtDescription.setText(p.getDescription());
 
-        boolean hasCourse = !TextUtils.isEmpty(p.getCourse());
-        labelCourse.setVisibility(hasCourse ? View.VISIBLE : View.GONE);
-        txtCourse.setVisibility(hasCourse ? View.VISIBLE : View.GONE);
-        txtCourse.setText(p.getCourse());
+        boolean hasLink = !TextUtils.isEmpty(p.getLink());
+        btnOpenLink.setEnabled(hasLink);
+        btnOpenLink.setText(hasLink ? R.string.open_link : R.string.no_link);
 
-        btnOpenLink.setEnabled(!TextUtils.isEmpty(p.getLink()));
-        btnOpenLink.setText(TextUtils.isEmpty(p.getLink()) ? R.string.no_link : R.string.open_link);
-
-        // Only the owner may edit or delete
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         boolean isOwner = user != null && user.getUid().equals(p.getOwnerUid());
         btnEdit.setVisibility(isOwner ? View.VISIBLE : View.GONE);
         btnDelete.setVisibility(isOwner ? View.VISIBLE : View.GONE);
     }
 
-    private void setTile(View tile, String value, String label) {
-        ((TextView) tile.findViewById(R.id.txtStatValue)).setText(value);
-        ((TextView) tile.findViewById(R.id.txtStatLabel)).setText(label);
-    }
-
-    /** Implicit Intent: let the phone choose the app (browser, Drive, Instagram...). */
     private void openLink() {
         if (project == null || TextUtils.isEmpty(project.getLink())) return;
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(project.getLink()));
@@ -203,7 +175,6 @@ public class ProjectDetailActivity extends BaseActivity {
         }
     }
 
-    /** Implicit Intent: share the project as text to WhatsApp, LINE, email, etc. */
     private void shareProject() {
         if (project == null) return;
         String link = project.getLink() == null ? "" : project.getLink();
@@ -223,7 +194,6 @@ public class ProjectDetailActivity extends BaseActivity {
                 .setMessage(getString(R.string.delete_body, project.getTitle()))
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
-                    // Removed on the phone at once, synced to the server in the background.
                     if (registration != null) registration.remove();
                     repository.deleteProject(projectId)
                             .addOnFailureListener(e -> Log.e(LIFECYCLE_TAG, "Delete failed", e));

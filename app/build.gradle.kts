@@ -31,7 +31,6 @@ android {
 }
 
 dependencies {
-    // Firebase (Week 9: Authentication, Week 10: Firestore)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
@@ -40,7 +39,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    // RecyclerView (Week 5) for the project lists
+
     implementation(libs.recyclerview)
 
     testImplementation(libs.junit)

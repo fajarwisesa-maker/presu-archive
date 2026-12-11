@@ -23,7 +23,6 @@ import com.example.nextbatch.data.FirestoreRepository;
 import com.example.nextbatch.model.ProjectModel;
 import com.example.nextbatch.util.CategoryStyle;
 import com.example.nextbatch.util.FirebaseErrors;
-import com.example.nextbatch.util.Prefs;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
@@ -32,9 +31,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Explore tab: every public project, with search and category filter. */
 public class ExploreFragment extends Fragment {
-
     private static final String TAG = "ExploreFragment";
 
     private final FirestoreRepository repository = new FirestoreRepository();
@@ -42,7 +39,7 @@ public class ExploreFragment extends Fragment {
 
     private final List<ProjectModel> allProjects = new ArrayList<>();
     private ProjectAdapter adapter;
-    private String selectedCategory = null; // null = All
+    private String selectedCategory = null;
     private String searchQuery = "";
     private boolean loaded = false;
 
@@ -60,10 +57,6 @@ public class ExploreFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        TextView txtHello = view.findViewById(R.id.txtHello);
-        String name = Prefs.getUserName(requireContext());
-        txtHello.setText(getString(R.string.hello_user, name.isEmpty() ? "there" : firstName(name)));
 
         txtCount = view.findViewById(R.id.txtCount);
         progress = view.findViewById(R.id.progress);
@@ -95,7 +88,6 @@ public class ExploreFragment extends Fragment {
         });
     }
 
-    /** One chip for "All" plus one per category. */
     private void setupChips(ChipGroup group) {
         LayoutInflater inflater = LayoutInflater.from(requireContext());
         Chip all = (Chip) inflater.inflate(R.layout.item_chip_filter, group, false);
@@ -120,7 +112,6 @@ public class ExploreFragment extends Fragment {
         });
     }
 
-    // Start listening when visible, stop when hidden (Week 2: onStart <-> onStop pair).
     @Override
     public void onStart() {
         super.onStart();
@@ -175,15 +166,9 @@ public class ExploreFragment extends Fragment {
         }
     }
 
-    /** Explicit Intent with the project id as an extra (Week 2). */
     private void openDetail(ProjectModel project) {
         Intent intent = new Intent(requireContext(), ProjectDetailActivity.class);
         intent.putExtra(ProjectDetailActivity.EXTRA_PROJECT_ID, project.getId());
         startActivity(intent);
-    }
-
-    private static String firstName(String name) {
-        int space = name.indexOf(' ');
-        return space > 0 ? name.substring(0, space) : name;
     }
 }

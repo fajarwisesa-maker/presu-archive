@@ -7,10 +7,10 @@
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
             <gradient
-                android:endColor="#6D28D9"
+                android:endColor="#102A68"
                 android:endX="108"
                 android:endY="108"
-                android:startColor="#4338CA"
+                android:startColor="#0A2259"
                 android:startX="0"
                 android:startY="0"
                 android:type="linear" />

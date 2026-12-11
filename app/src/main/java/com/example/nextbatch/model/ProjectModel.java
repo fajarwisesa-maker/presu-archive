@@ -9,10 +9,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * One archived campus project. Stored in Firestore at projects/{id}.
- * IgnoreExtraProperties: older documents may still hold fields the app no longer uses.
- */
 @IgnoreExtraProperties
 public class ProjectModel {
     @DocumentId
@@ -22,9 +18,9 @@ public class ProjectModel {
     private String category;
     private String course;
     private int year;
-    private String stage;          // "Idea", "Prototype" or "Finished"
-    private int teamSize;          // 1 - 10
-    private boolean publicProject; // shown in Explore when true
+    private String stage;
+    private int teamSize;
+    private boolean publicProject;
     private boolean wonCompetition;
     private String link;
     private String ownerUid;
@@ -34,14 +30,9 @@ public class ProjectModel {
     @ServerTimestamp
     private Date updatedAt;
 
-    /** Required by Firestore's toObject(). */
     public ProjectModel() {
     }
 
-    /**
-     * The fields the owner can edit, as a Map for Firestore's set()/update().
-     * Owner and createdAt are added only when the project is first created.
-     */
     public Map<String, Object> toEditableMap() {
         Map<String, Object> map = new HashMap<>();
         map.put("title", title);
@@ -58,7 +49,6 @@ public class ProjectModel {
         return map;
     }
 
-    /** True when the text matches the title, course, category or owner (used by search). */
     public boolean matches(String query) {
         if (query == null || query.isEmpty()) return true;
         String q = query.toLowerCase();

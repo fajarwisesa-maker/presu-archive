@@ -2,13 +2,7 @@ package com.example.nextbatch.util;
 
 import com.example.nextbatch.R;
 
-/**
- * Maps a project category to its color and icon, so every card, chip and
- * detail screen shows the same category the same way.
- * The names must match R.array.project_categories.
- */
 public final class CategoryStyle {
-
     public static final String TECH = "Technology & App";
     public static final String IOT = "IoT & Hardware";
     public static final String FNB = "Food & Beverage";
@@ -19,7 +13,6 @@ public final class CategoryStyle {
     public static final String SOCIAL = "Social Impact";
     public static final String OTHER = "Other";
 
-    /** All categories in display order. */
     public static final String[] ALL = {TECH, IOT, FNB, BEAUTY, FASHION, ART, RESEARCH, SOCIAL, OTHER};
 
     private CategoryStyle() {

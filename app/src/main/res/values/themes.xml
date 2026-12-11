@@ -1,15 +1,14 @@
 <resources>
-    <!-- Base application theme (Material 3, light only for a consistent look). -->
     <style name="Base.Theme.PresU" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimary">@color/navy</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/brand_primary_light</item>
-        <item name="colorOnPrimaryContainer">@color/brand_primary_dark</item>
-        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorPrimaryContainer">@color/navy_light</item>
+        <item name="colorOnPrimaryContainer">@color/navy</item>
+        <item name="colorSecondary">@color/navy</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/brand_primary_light</item>
-        <item name="colorOnSecondaryContainer">@color/brand_primary_dark</item>
-        <item name="colorTertiary">@color/accent</item>
+        <item name="colorSecondaryContainer">@color/navy_light</item>
+        <item name="colorOnSecondaryContainer">@color/navy</item>
+        <item name="colorTertiary">@color/crimson</item>
         <item name="colorError">@color/error</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="colorSurface">@color/surface</item>
@@ -24,6 +23,8 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:textColorHint">@color/text_hint</item>
         <item name="android:windowBackground">@color/bg</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
 
         <item name="textInputStyle">@style/Widget.PresU.TextInput</item>
         <item name="materialButtonStyle">@style/Widget.PresU.Button</item>
@@ -32,8 +33,7 @@
 
     <style name="Theme.PresU" parent="Base.Theme.PresU" />
 
-    <!-- Splash: brand colored window so there is no white flash on launch -->
     <style name="Theme.PresU.Splash" parent="Theme.PresU">
-        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:windowBackground">@color/navy</item>
     </style>
 </resources>

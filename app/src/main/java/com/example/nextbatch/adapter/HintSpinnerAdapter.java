@@ -11,12 +11,7 @@ import androidx.core.content.ContextCompat;
 
 import com.example.nextbatch.R;
 
-/**
- * ArrayAdapter for a Spinner whose first item is a hint ("Choose ...").
- * The hint is shown in grey and cannot be picked from the dropdown.
- */
 public class HintSpinnerAdapter extends ArrayAdapter<String> {
-
     public HintSpinnerAdapter(@NonNull Context context, @NonNull String[] items) {
         super(context, R.layout.item_spinner, items);
         setDropDownViewResource(R.layout.item_spinner_dropdown);
@@ -47,7 +42,6 @@ public class HintSpinnerAdapter extends ArrayAdapter<String> {
         text.setTextColor(ContextCompat.getColor(getContext(), color));
     }
 
-    /** Position of the item with this text, or 0 (the hint) if not found. */
     public int positionOf(String value) {
         for (int i = 1; i < getCount(); i++) {
             if (getItem(i) != null && getItem(i).equals(value)) return i;

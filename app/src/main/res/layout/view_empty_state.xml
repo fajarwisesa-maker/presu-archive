@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shown when a list has nothing to show. Text is set from code. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -15,7 +14,7 @@
         android:layout_width="88dp"
         android:layout_height="88dp"
         android:background="@drawable/bg_circle"
-        android:backgroundTint="@color/brand_primary_light">
+        android:backgroundTint="@color/navy_light">
 
         <ImageView
             android:id="@+id/imgEmpty"
@@ -24,7 +23,7 @@
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_layers"
-            app:tint="@color/brand_primary" />
+            app:tint="@color/navy" />
     </FrameLayout>
 
     <TextView

@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,12 +18,7 @@ import com.example.nextbatch.util.CategoryStyle;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Shows projects as cards in a RecyclerView (Week 5).
- * Used by both the Explore tab and the My Projects tab.
- */
 public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectViewHolder> {
-
     public interface OnProjectClickListener {
         void onProjectClick(ProjectModel project);
     }
@@ -33,9 +27,6 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
     private final OnProjectClickListener listener;
     private final boolean showVisibility;
 
-    /**
-     * @param showVisibility true on My Projects, where each card says Public or Private.
-     */
     public ProjectAdapter(boolean showVisibility, OnProjectClickListener listener) {
         this.showVisibility = showVisibility;
         this.listener = listener;
@@ -56,7 +47,9 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
 
     @Override
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
-        holder.bind(projects.get(position));
+        ProjectModel project = projects.get(position);
+        boolean newYear = position == 0 || projects.get(position - 1).getYear() != project.getYear();
+        holder.bind(project, newYear);
     }
 
     @Override
@@ -65,60 +58,47 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
     }
 
     class ProjectViewHolder extends RecyclerView.ViewHolder {
-        final View iconBox;
-        final ImageView icon, imgVisibility, imgAward;
-        final TextView txtCategory, txtTitle, txtDescription, txtStage, txtTeam, txtYear, txtOwner;
+        final View yearHeader, row;
+        final TextView txtYearHeader, txtYearShort, txtCategory, txtAward, txtVisibility,
+                txtTitle, txtDescription, txtMeta;
 
         ProjectViewHolder(@NonNull View itemView) {
             super(itemView);
-            iconBox = itemView.findViewById(R.id.iconBox);
-            icon = itemView.findViewById(R.id.imgCategory);
-            imgVisibility = itemView.findViewById(R.id.imgVisibility);
-            imgAward = itemView.findViewById(R.id.imgAward);
+            yearHeader = itemView.findViewById(R.id.yearHeader);
+            row = itemView.findViewById(R.id.row);
+            txtYearHeader = itemView.findViewById(R.id.txtYearHeader);
+            txtYearShort = itemView.findViewById(R.id.txtYearShort);
             txtCategory = itemView.findViewById(R.id.txtCategory);
+            txtAward = itemView.findViewById(R.id.txtAward);
+            txtVisibility = itemView.findViewById(R.id.txtVisibility);
             txtTitle = itemView.findViewById(R.id.txtTitle);
             txtDescription = itemView.findViewById(R.id.txtDescription);
-            txtStage = itemView.findViewById(R.id.txtStage);
-            txtTeam = itemView.findViewById(R.id.txtTeam);
-            txtYear = itemView.findViewById(R.id.txtYear);
-            txtOwner = itemView.findViewById(R.id.txtOwner);
+            txtMeta = itemView.findViewById(R.id.txtMeta);
         }
 
-        void bind(ProjectModel project) {
+        void bind(ProjectModel project, boolean showYearHeader) {
             Context context = itemView.getContext();
-            int color = ContextCompat.getColor(context, CategoryStyle.colorRes(project.getCategory()));
-            int soft = ContextCompat.getColor(context, CategoryStyle.softColorRes(project.getCategory()));
 
-            // Category color + icon
-            iconBox.setBackgroundTintList(ColorStateList.valueOf(soft));
-            icon.setImageResource(CategoryStyle.iconRes(project.getCategory()));
-            icon.setImageTintList(ColorStateList.valueOf(color));
-            txtCategory.setText(project.getCategory());
-            txtCategory.setTextColor(color);
+            yearHeader.setVisibility(showYearHeader ? View.VISIBLE : View.GONE);
+            txtYearHeader.setText(context.getString(R.string.class_of, project.getYear()));
+            txtYearShort.setText(context.getString(R.string.year_short, project.getYear() % 100));
+
+            String category = project.getCategory();
+            txtCategory.setText(category);
+            txtCategory.setTextColor(ContextCompat.getColor(context, CategoryStyle.colorRes(category)));
+            txtCategory.setBackgroundTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(context, CategoryStyle.softColorRes(category))));
+
+            txtAward.setVisibility(project.isWonCompetition() ? View.VISIBLE : View.GONE);
+            txtVisibility.setVisibility(showVisibility ? View.VISIBLE : View.GONE);
+            txtVisibility.setText(project.isPublicProject() ? R.string.public_label : R.string.private_label);
 
             txtTitle.setText(project.getTitle());
             txtDescription.setText(project.getDescription());
+            txtMeta.setText(context.getString(R.string.project_meta,
+                    project.getStage(), project.getTeamSize(), project.getOwnerName()));
 
-            // Meta pills
-            txtStage.setText(project.getStage());
-            txtStage.setBackgroundTintList(ColorStateList.valueOf(soft));
-            txtStage.setTextColor(color);
-            txtTeam.setText(context.getString(R.string.team_of, project.getTeamSize()));
-            txtYear.setText(String.valueOf(project.getYear()));
-            txtOwner.setText(context.getString(R.string.by_owner, project.getOwnerName()));
-
-            imgAward.setVisibility(project.isWonCompetition() ? View.VISIBLE : View.GONE);
-
-            if (showVisibility) {
-                imgVisibility.setVisibility(View.VISIBLE);
-                imgVisibility.setImageResource(project.isPublicProject() ? R.drawable.ic_public : R.drawable.ic_lock);
-                imgVisibility.setContentDescription(context.getString(
-                        project.isPublicProject() ? R.string.public_label : R.string.private_label));
-            } else {
-                imgVisibility.setVisibility(View.GONE);
-            }
-
-            itemView.setOnClickListener(v -> listener.onProjectClick(project));
+            row.setOnClickListener(v -> listener.onProjectClick(project));
         }
     }
 }

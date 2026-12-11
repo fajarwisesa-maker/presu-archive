@@ -8,7 +8,6 @@
     android:background="@color/bg"
     tools:context=".MainActivity">
 
-    <!-- The three tabs (Explore, My Projects, Profile) are swapped in here (Week 3). -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainer"
         android:layout_width="0dp"
@@ -27,7 +26,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- BottomNavigationView pads itself for the system navigation bar -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
@@ -50,7 +48,7 @@
         android:text="@string/new_project"
         android:textColor="@color/white"
         android:textStyle="bold"
-        app:backgroundTint="@color/brand_primary"
+        app:backgroundTint="@color/crimson"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/white"
         app:layout_constraintBottom_toTopOf="@id/divider"

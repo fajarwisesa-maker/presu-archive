@@ -1,145 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One project card in Explore / My Projects -->
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:clickable="true"
-    android:focusable="true">
+    android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/yearHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingTop="16dp">
+
+        <TextView
+            android:id="@+id/txtYearHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textAppearance="@style/Text.PresU.Overline"
+            tools:text="Class of 2026" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/navy" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/txtYearShort"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:includeFontPadding="false"
+            android:textColor="@color/blue"
+            android:textSize="30sp"
+            tools:text="’26" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <FrameLayout
-                android:id="@+id/iconBox"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_rounded"
-                android:backgroundTint="@color/cat_tech_soft">
-
-                <ImageView
-                    android:id="@+id/imgCategory"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    tools:src="@drawable/ic_cat_tech" />
-            </FrameLayout>
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/txtCategory"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAllCaps="true"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.08"
+                    style="@style/Tag"
                     tools:text="Technology &amp; App" />
 
                 <TextView
-                    android:id="@+id/txtTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:textAppearance="@style/Text.PresU.Title"
-                    android:textSize="17sp"
-                    tools:text="SmartCanteen: queue-free ordering" />
+                    android:id="@+id/txtAward"
+                    style="@style/Tag"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="@color/gold_bg"
+                    android:text="@string/award_label"
+                    android:textColor="@color/gold_text" />
+
+                <TextView
+                    android:id="@+id/txtVisibility"
+                    style="@style/Tag"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="@color/navy_light"
+                    android:textColor="@color/navy"
+                    tools:text="Private" />
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/imgAward"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_marginStart="8dp"
-                android:contentDescription="@string/award_label"
-                android:src="@drawable/ic_trophy"
-                app:tint="@color/accent"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <ImageView
-                android:id="@+id/imgVisibility"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/ic_lock"
-                app:tint="@color/text_secondary"
-                android:visibility="gone"
-                tools:visibility="visible" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/txtDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="@style/Text.PresU.Body"
-            tools:text="An app that lets students pre-order canteen food and pick it up without queueing." />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
             <TextView
-                android:id="@+id/txtStage"
-                style="@style/Pill"
-                tools:text="Prototype" />
-
-            <TextView
-                android:id="@+id/txtTeam"
-                style="@style/Pill"
-                android:layout_marginStart="6dp"
-                android:backgroundTint="@color/bg"
-                android:drawableStart="@drawable/ic_pill_group"
-                android:textColor="@color/text_secondary"
-                tools:text="4" />
-
-            <TextView
-                android:id="@+id/txtYear"
-                style="@style/Pill"
-                android:layout_marginStart="6dp"
-                android:backgroundTint="@color/bg"
-                android:drawableStart="@drawable/ic_pill_calendar"
-                android:textColor="@color/text_secondary"
-                tools:text="2025" />
-
-            <TextView
-                android:id="@+id/txtOwner"
-                android:layout_width="0dp"
+                android:id="@+id/txtTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
+                android:layout_marginTop="6dp"
                 android:ellipsize="end"
-                android:gravity="end"
+                android:fontFamily="@font/space_grotesk_bold"
+                android:maxLines="2"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp"
+                tools:text="Cyber Escape Room" />
+
+            <TextView
+                android:id="@+id/txtDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="1.15"
+                android:maxLines="2"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                tools:text="Gamified cyber-attack defence with real case simulations." />
+
+            <TextView
+                android:id="@+id/txtMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
-                tools:text="by Fajar" />
+                android:textStyle="bold"
+                tools:text="Finished · 10 people · Fajar Wisesa" />
         </LinearLayout>
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/outline_light" />
+</LinearLayout>

@@ -19,9 +19,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-/** Email + password login with Firebase Authentication (Week 9). */
 public class LoginActivity extends BaseActivity {
-
     private TextInputLayout layoutEmail, layoutPassword;
     private TextInputEditText inputEmail, inputPassword;
     private CheckBox checkRemember;
@@ -47,7 +45,6 @@ public class LoginActivity extends BaseActivity {
         btnLogin = findViewById(R.id.btnLogin);
         progress = findViewById(R.id.progress);
 
-        // Restore the remembered email from SharedPreferences (Week 4)
         if (Prefs.isRememberEmail(this)) {
             checkRemember.setChecked(true);
             inputEmail.setText(Prefs.getRememberedEmail(this));
@@ -88,7 +85,6 @@ public class LoginActivity extends BaseActivity {
                 });
     }
 
-    /** Caches the user's name (used as the owner name on new projects), then opens Main. */
     private void loadNameThenOpenMain(FirebaseUser user) {
         if (user == null) {
             setLoading(false);

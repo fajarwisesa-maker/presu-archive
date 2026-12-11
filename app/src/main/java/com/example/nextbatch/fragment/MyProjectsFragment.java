@@ -30,9 +30,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 import java.util.ArrayList;
 import java.util.List;
 
-/** My Projects tab: the user's own archive, public and private. */
 public class MyProjectsFragment extends Fragment {
-
     private static final String TAG = "MyProjectsFragment";
 
     private final FirestoreRepository repository = new FirestoreRepository();
@@ -130,7 +128,7 @@ public class MyProjectsFragment extends Fragment {
 
         boolean empty = loaded && filtered.isEmpty();
         emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
-        // The "Add my first project" button only makes sense when the archive is truly empty
+
         emptyState.findViewById(R.id.btnEmptyAction).setVisibility(total == 0 ? View.VISIBLE : View.GONE);
         if (empty && total > 0) {
             ((TextView) emptyState.findViewById(R.id.txtEmptyTitle)).setText(R.string.empty_search_title);
