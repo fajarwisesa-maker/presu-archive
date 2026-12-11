@@ -19,14 +19,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/mine_overline"
-            android:textAppearance="@style/Text.NextBatch.Overline" />
+            android:textAppearance="@style/Text.PresU.Overline" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/mine_title"
-            android:textAppearance="@style/Text.NextBatch.Headline"
+            android:textAppearance="@style/Text.PresU.Headline"
             android:textSize="26sp" />
 
         <TextView
@@ -34,7 +34,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textAppearance="@style/Text.NextBatch.Body"
+            android:textAppearance="@style/Text.PresU.Body"
             tools:text="5 total · 3 public · 2 private" />
 
         <com.google.android.material.chip.ChipGroup
@@ -48,7 +48,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAll"
-                style="@style/Widget.NextBatch.Chip.Filter"
+                style="@style/Widget.PresU.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -56,14 +56,14 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipPublic"
-                style="@style/Widget.NextBatch.Chip.Filter"
+                style="@style/Widget.PresU.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/filter_public" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipPrivate"
-                style="@style/Widget.NextBatch.Chip.Filter"
+                style="@style/Widget.PresU.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/filter_private" />

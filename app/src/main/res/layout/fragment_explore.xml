@@ -20,7 +20,7 @@
             android:id="@+id/txtHello"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/Text.NextBatch.Overline"
+            android:textAppearance="@style/Text.PresU.Overline"
             tools:text="Hi, Fajar" />
 
         <TextView
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/explore_title"
-            android:textAppearance="@style/Text.NextBatch.Headline"
+            android:textAppearance="@style/Text.PresU.Headline"
             android:textSize="26sp" />
 
         <com.google.android.material.textfield.TextInputLayout
@@ -79,7 +79,7 @@
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="4dp"
-        android:textAppearance="@style/Text.NextBatch.Body"
+        android:textAppearance="@style/Text.PresU.Body"
         android:textSize="13sp"
         tools:text="12 projects" />
 

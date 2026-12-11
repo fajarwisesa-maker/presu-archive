@@ -8,7 +8,7 @@ import android.content.SharedPreferences;
  * Stores simple values only: the remembered email and the logged-in user's name.
  */
 public class Prefs {
-    private static final String FILE = "nextbatch_prefs";
+    private static final String FILE = "presu_archive_prefs";
     private static final String KEY_REMEMBER = "remember_email";
     private static final String KEY_EMAIL = "email";
     private static final String KEY_NAME = "user_name";

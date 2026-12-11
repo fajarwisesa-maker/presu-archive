@@ -12,14 +12,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /**
- * Parent of every Activity in NextBatch.
- * 1) Logs each lifecycle callback to Logcat (filter by tag "NextBatchLifecycle") - Week 2.
+ * Parent of every Activity in PresU Archive.
+ * 1) Logs each lifecycle callback to Logcat (filter by tag "PresULifecycle") - Week 2.
  * 2) Turns on edge-to-edge and pads the root view so content is not hidden
  *    behind the status bar or navigation bar (same code as the Empty Views Activity template).
  */
 public abstract class BaseActivity extends AppCompatActivity {
 
-    protected static final String LIFECYCLE_TAG = "NextBatchLifecycle";
+    protected static final String LIFECYCLE_TAG = "PresULifecycle";
 
     private String name() {
         return getClass().getSimpleName();

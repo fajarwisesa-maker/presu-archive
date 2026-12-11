@@ -1,6 +1,6 @@
 <resources>
     <!-- Base application theme (Material 3, light only for a consistent look). -->
-    <style name="Base.Theme.NextBatch" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.PresU" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_primary_light</item>
@@ -25,15 +25,15 @@
         <item name="android:textColorHint">@color/text_hint</item>
         <item name="android:windowBackground">@color/bg</item>
 
-        <item name="textInputStyle">@style/Widget.NextBatch.TextInput</item>
-        <item name="materialButtonStyle">@style/Widget.NextBatch.Button</item>
-        <item name="materialCardViewStyle">@style/Widget.NextBatch.Card</item>
+        <item name="textInputStyle">@style/Widget.PresU.TextInput</item>
+        <item name="materialButtonStyle">@style/Widget.PresU.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.PresU.Card</item>
     </style>
 
-    <style name="Theme.NextBatch" parent="Base.Theme.NextBatch" />
+    <style name="Theme.PresU" parent="Base.Theme.PresU" />
 
     <!-- Splash: brand colored window so there is no white flash on launch -->
-    <style name="Theme.NextBatch.Splash" parent="Theme.NextBatch">
+    <style name="Theme.PresU.Splash" parent="Theme.PresU">
         <item name="android:windowBackground">@drawable/bg_splash</item>
     </style>
 </resources>

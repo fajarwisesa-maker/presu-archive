@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">NextBatch</string>
-    <string name="tagline">Every batch builds something.\nKeep it for the next one.</string>
+    <string name="app_name">PresU Archive</string>
+    <string name="tagline">Every project, every batch.\nKept in one place.</string>
 
     <!-- Common -->
     <string name="back">Back</string>
@@ -16,13 +16,13 @@
     <string name="password">Password</string>
     <string name="remember_email">Remember my email</string>
     <string name="login">Log in</string>
-    <string name="no_account">New to NextBatch?</string>
+    <string name="no_account">New to PresU Archive?</string>
     <string name="create_account_link">Create an account</string>
     <string name="error_login_failed">Email or password is incorrect.</string>
 
     <!-- Register -->
     <string name="register_title">Create your account</string>
-    <string name="register_subtitle">Tell us who you are so the next batch knows who built what.</string>
+    <string name="register_subtitle">Tell us who you are, so every project shows who built it.</string>
     <string name="full_name">Full name</string>
     <string name="confirm_password">Confirm password</string>
     <string name="study_program">Study program</string>
@@ -44,7 +44,7 @@
     <string name="error_role">Please choose Student or Alumni.</string>
     <string name="error_terms">Please accept the terms to continue.</string>
     <string name="error_email_used">This email is already registered. Try logging in.</string>
-    <string name="welcome_user">Welcome to NextBatch, %1$s!</string>
+    <string name="welcome_user">Welcome to PresU Archive, %1$s!</string>
 
     <!-- Navigation -->
     <string name="nav_explore">Explore</string>
@@ -62,7 +62,7 @@
         <item quantity="other">%1$d projects</item>
     </plurals>
     <string name="empty_explore_title">No projects here yet</string>
-    <string name="empty_explore_body">Be the first to share a project with the next batch.</string>
+    <string name="empty_explore_body">Be the first to add a project to the archive.</string>
     <string name="empty_search_title">Nothing matches your search</string>
     <string name="empty_search_body">Try another word or pick a different category.</string>
 
@@ -89,7 +89,7 @@
     <string name="edit_title">Edit project</string>
     <string name="section_basics">Basics</string>
     <string name="section_details">Details</string>
-    <string name="section_resources">For the next batch</string>
+    <string name="section_resources">Link</string>
     <string name="project_title">Project title</string>
     <string name="project_description">Short description</string>
     <string name="project_category">Category</string>
@@ -107,8 +107,6 @@
     <string name="make_public">Make this project public</string>
     <string name="make_public_helper">Public projects appear in Explore for every student.</string>
     <string name="project_link">Link (Drive, GitHub, Instagram…)</string>
-    <string name="project_notes">Notes for the next batch</string>
-    <string name="project_notes_helper">What worked, what you would do differently, who to contact.</string>
     <string name="save_project">Save project</string>
     <string name="error_title">Please enter a title (at least 3 characters).</string>
     <string name="error_description">Please describe the project (at least 10 characters).</string>
@@ -125,19 +123,17 @@
     <string name="detail_year">Year</string>
     <string name="detail_about">About this project</string>
     <string name="detail_course">Course or occasion</string>
-    <string name="detail_notes">Notes for the next batch</string>
-    <string name="detail_no_notes">The maker didn\'t leave notes for this project.</string>
     <string name="detail_meta">by %1$s · %2$s</string>
     <string name="open_link">Open link</string>
     <string name="share">Share</string>
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="delete_title">Delete this project?</string>
-    <string name="delete_body">\"%1$s\" will be removed from NextBatch. This can\'t be undone.</string>
+    <string name="delete_body">\"%1$s\" will be removed from PresU Archive. This can\'t be undone.</string>
     <string name="deleted_project">Project deleted</string>
     <string name="no_link">No link was added</string>
     <string name="no_app_for_link">No app can open this link.</string>
-    <string name="share_text">Check out \"%1$s\" (%2$s) by %3$s on NextBatch.\n\n%4$s</string>
+    <string name="share_text">Check out \"%1$s\" (%2$s) by %3$s on PresU Archive.\n\n%4$s</string>
     <string name="share_chooser">Share project via</string>
     <string name="project_not_found">This project no longer exists.</string>
 
@@ -149,7 +145,7 @@
     <string name="by_category">Projects by category</string>
     <string name="no_projects_yet">Add a project to see your stats here.</string>
     <string name="logout">Log out</string>
-    <string name="logout_title">Log out of NextBatch?</string>
+    <string name="logout_title">Log out of PresU Archive?</string>
     <string name="logout_body">You can log back in any time with your email and password.</string>
-    <string name="about_app">NextBatch keeps every batch\'s projects so the next batch can learn from them.</string>
+    <string name="about_app">PresU Archive keeps the projects President University students build, batch by batch.</string>
 </resources>
