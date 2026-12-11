@@ -11,13 +11,13 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.NextBatch">
+        android:theme="@style/Theme.PresU">
 
         <!-- Launcher: the app starts here -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.NextBatch.Splash">
+            android:theme="@style/Theme.PresU.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

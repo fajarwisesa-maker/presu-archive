@@ -43,7 +43,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
                         android:text="@string/section_basics"
-                        android:textAppearance="@style/Text.NextBatch.Overline" />
+                        android:textAppearance="@style/Text.PresU.Overline" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutTitle"
@@ -165,7 +165,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/section_details"
-                        android:textAppearance="@style/Text.NextBatch.Overline" />
+                        android:textAppearance="@style/Text.PresU.Overline" />
 
                     <TextView
                         style="@style/FormLabel"
@@ -215,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/team_size"
-                            android:textAppearance="@style/Text.NextBatch.Label" />
+                            android:textAppearance="@style/Text.PresU.Label" />
 
                         <TextView
                             android:id="@+id/txtTeamValue"
@@ -274,7 +274,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
                         android:text="@string/section_resources"
-                        android:textAppearance="@style/Text.NextBatch.Overline" />
+                        android:textAppearance="@style/Text.PresU.Overline" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutLink"
@@ -288,23 +288,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="textUri" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/layoutNotes"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="@string/project_notes"
-                        app:helperText="@string/project_notes_helper">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/inputNotes"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="top"
-                            android:inputType="textMultiLine|textCapSentences"
-                            android:minLines="3" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

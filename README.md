@@ -1,12 +1,12 @@
-# NextBatch
+# PresU Archive
 
-**Every batch builds something. Keep it for the next one.**
+**Every project, every batch. Kept in one place.**
 
-NextBatch is an Android app where university students archive the projects they made on campus:
+PresU Archive is an Android app where President University students store the projects they made on campus:
 apps, IoT devices, food & beverage products, perfumes, fashion lines, research, social projects and more.
-When a batch graduates, its work usually disappears into personal laptops and group chats.
-NextBatch keeps each project, with how far it got, who built it, links and *notes for the next batch*,
-so juniors can learn from what came before.
+After a class or competition ends, project work usually disappears into personal laptops and group chats.
+PresU Archive keeps each project in one searchable place: what it is, its category, how far it got,
+who built it, the team size, the year and a link to its files.
 
 Mobile Application Development final project, Semester 20261.
 
@@ -40,6 +40,8 @@ Mobile Application Development final project, Semester 20261.
 Java · XML layouts · Material Components 3 · Firebase Auth · Cloud Firestore · RecyclerView ·
 minSdk 24 · targetSdk 36
 
+> The code package stays `com.example.nextbatch` (the app's first working name), because Firebase is registered with it.
+
 ## Run it
 1. Clone this repo and open it in Android Studio.
 2. Follow [FIREBASE_SETUP.md](FIREBASE_SETUP.md) to connect your own Firebase project
@@ -67,7 +69,7 @@ app/src/main/java/com/example/nextbatch/
 ```
 users/{uid}        name, email, studyProgram, role, semester, createdAt
 projects/{autoId}  title, description, category, course, year, stage, teamSize,
-                   publicProject, wonCompetition, link, notes,
+                   publicProject, wonCompetition, link,
                    ownerUid, ownerName, createdAt, updatedAt
 ```
 Security rules: [`firestore.rules`](firestore.rules).

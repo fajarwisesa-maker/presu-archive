@@ -2,6 +2,7 @@ package com.example.nextbatch.model;
 
 import com.google.firebase.firestore.DocumentId;
 import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.IgnoreExtraProperties;
 import com.google.firebase.firestore.ServerTimestamp;
 
 import java.util.Date;
@@ -10,7 +11,9 @@ import java.util.Map;
 
 /**
  * One archived campus project. Stored in Firestore at projects/{id}.
+ * IgnoreExtraProperties: older documents may still hold fields the app no longer uses.
  */
+@IgnoreExtraProperties
 public class ProjectModel {
     @DocumentId
     private String id;
@@ -24,7 +27,6 @@ public class ProjectModel {
     private boolean publicProject; // shown in Explore when true
     private boolean wonCompetition;
     private String link;
-    private String notes;
     private String ownerUid;
     private String ownerName;
     @ServerTimestamp
@@ -52,7 +54,6 @@ public class ProjectModel {
         map.put("publicProject", publicProject);
         map.put("wonCompetition", wonCompetition);
         map.put("link", link);
-        map.put("notes", notes);
         map.put("updatedAt", FieldValue.serverTimestamp());
         return map;
     }
@@ -101,9 +102,6 @@ public class ProjectModel {
 
     public String getLink() { return link; }
     public void setLink(String link) { this.link = link; }
-
-    public String getNotes() { return notes; }
-    public void setNotes(String notes) { this.notes = notes; }
 
     public String getOwnerUid() { return ownerUid; }
     public void setOwnerUid(String ownerUid) { this.ownerUid = ownerUid; }

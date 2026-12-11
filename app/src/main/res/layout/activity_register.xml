@@ -33,7 +33,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/register_title"
-                android:textAppearance="@style/Text.NextBatch.Headline" />
+                android:textAppearance="@style/Text.PresU.Headline" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -41,7 +41,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp"
                 android:text="@string/register_subtitle"
-                android:textAppearance="@style/Text.NextBatch.Body"
+                android:textAppearance="@style/Text.PresU.Body"
                 android:textSize="16sp" />
 
             <!-- 1. Text input -->
@@ -183,7 +183,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/current_semester"
-                    android:textAppearance="@style/Text.NextBatch.Label" />
+                    android:textAppearance="@style/Text.PresU.Label" />
 
                 <TextView
                     android:id="@+id/txtSemesterValue"
@@ -237,11 +237,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/have_account"
-                    android:textAppearance="@style/Text.NextBatch.Body" />
+                    android:textAppearance="@style/Text.PresU.Body" />
 
                 <Button
                     android:id="@+id/btnGoLogin"
-                    style="@style/Widget.NextBatch.Button.Text"
+                    style="@style/Widget.PresU.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/login_link" />

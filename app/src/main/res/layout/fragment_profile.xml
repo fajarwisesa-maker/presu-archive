@@ -130,7 +130,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
                     android:text="@string/by_category"
-                    android:textAppearance="@style/Text.NextBatch.Title" />
+                    android:textAppearance="@style/Text.PresU.Title" />
 
                 <LinearLayout
                     android:id="@+id/categoryContainer"
@@ -143,14 +143,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_projects_yet"
-                    android:textAppearance="@style/Text.NextBatch.Body"
+                    android:textAppearance="@style/Text.PresU.Body"
                     android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <Button
             android:id="@+id/btnLogout"
-            style="@style/Widget.NextBatch.Button.Outlined"
+            style="@style/Widget.PresU.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/screen_padding"

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NextBatch"
+rootProject.name = "PresUArchive"
 include(":app")
  

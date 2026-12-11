@@ -34,7 +34,7 @@ public class AddEditProjectActivity extends BaseActivity {
     public static final String EXTRA_PROJECT_ID = "extra_project_id";
 
     private TextInputLayout layoutTitle, layoutDescription, layoutYear, layoutLink;
-    private TextInputEditText inputTitle, inputDescription, inputCourse, inputYear, inputLink, inputNotes;
+    private TextInputEditText inputTitle, inputDescription, inputCourse, inputYear, inputLink;
     private Spinner spinnerCategory;
     private HintSpinnerAdapter categoryAdapter;
     private TextView txtCategoryError, txtTeamValue;
@@ -109,7 +109,6 @@ public class AddEditProjectActivity extends BaseActivity {
         inputCourse = findViewById(R.id.inputCourse);
         inputYear = findViewById(R.id.inputYear);
         inputLink = findViewById(R.id.inputLink);
-        inputNotes = findViewById(R.id.inputNotes);
         spinnerCategory = findViewById(R.id.spinnerCategory);
         txtCategoryError = findViewById(R.id.txtCategoryError);
         txtTeamValue = findViewById(R.id.txtTeamValue);
@@ -160,7 +159,6 @@ public class AddEditProjectActivity extends BaseActivity {
         checkAward.setChecked(p.isWonCompetition());
         checkPublic.setChecked(p.isPublicProject());
         inputLink.setText(p.getLink());
-        inputNotes.setText(p.getNotes());
     }
 
     private void save() {
@@ -253,7 +251,6 @@ public class AddEditProjectActivity extends BaseActivity {
         p.setWonCompetition(checkAward.isChecked());
         p.setPublicProject(checkPublic.isChecked());
         p.setLink(link);
-        p.setNotes(text(inputNotes));
         return p;
     }
 

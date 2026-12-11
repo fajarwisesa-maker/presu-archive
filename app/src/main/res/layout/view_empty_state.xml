@@ -33,7 +33,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:gravity="center"
-        android:textAppearance="@style/Text.NextBatch.Title"
+        android:textAppearance="@style/Text.PresU.Title"
         android:textSize="18sp" />
 
     <TextView
@@ -42,7 +42,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:textAppearance="@style/Text.NextBatch.Body" />
+        android:textAppearance="@style/Text.PresU.Body" />
 
     <Button
         android:id="@+id/btnEmptyAction"

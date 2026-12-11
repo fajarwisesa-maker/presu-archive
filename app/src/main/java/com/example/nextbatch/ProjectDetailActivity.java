@@ -46,7 +46,7 @@ public class ProjectDetailActivity extends BaseActivity {
     private View hero, content, progress;
     private ImageView imgCategory;
     private TextView txtCategory, txtTitle, txtMeta, txtVisibility, txtAward, txtDescription,
-            labelCourse, txtCourse, txtNotes;
+            labelCourse, txtCourse;
     private View tileStage, tileTeam, tileYear;
     private Button btnEdit, btnDelete, btnOpenLink;
 
@@ -93,7 +93,6 @@ public class ProjectDetailActivity extends BaseActivity {
         txtDescription = findViewById(R.id.txtDescription);
         labelCourse = findViewById(R.id.labelCourse);
         txtCourse = findViewById(R.id.txtCourse);
-        txtNotes = findViewById(R.id.txtNotes);
         tileStage = findViewById(R.id.tileStage);
         tileTeam = findViewById(R.id.tileTeam);
         tileYear = findViewById(R.id.tileYear);
@@ -177,8 +176,6 @@ public class ProjectDetailActivity extends BaseActivity {
         labelCourse.setVisibility(hasCourse ? View.VISIBLE : View.GONE);
         txtCourse.setVisibility(hasCourse ? View.VISIBLE : View.GONE);
         txtCourse.setText(p.getCourse());
-
-        txtNotes.setText(TextUtils.isEmpty(p.getNotes()) ? getString(R.string.detail_no_notes) : p.getNotes());
 
         btnOpenLink.setEnabled(!TextUtils.isEmpty(p.getLink()));
         btnOpenLink.setText(TextUtils.isEmpty(p.getLink()) ? R.string.no_link : R.string.open_link);

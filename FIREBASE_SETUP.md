@@ -1,10 +1,10 @@
-# Firebase setup for NextBatch (about 10 minutes)
+# Firebase setup for PresU Archive (about 10 minutes)
 
 The app needs your own Firebase project. Do these steps once.
 
 ## 1. Create the Firebase project
 1. Open https://console.firebase.google.com and click **Create a project**.
-2. Name it `NextBatch` (any name works). Google Analytics is optional.
+2. Name it `PresU Archive` (any name works). Google Analytics is optional.
 
 ## 2. Add the Android app
 1. In the project overview click the **Android** icon.

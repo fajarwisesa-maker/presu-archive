@@ -61,7 +61,7 @@
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:maxLines="2"
-                    android:textAppearance="@style/Text.NextBatch.Title"
+                    android:textAppearance="@style/Text.PresU.Title"
                     android:textSize="17sp"
                     tools:text="SmartCanteen: queue-free ordering" />
             </LinearLayout>
@@ -95,7 +95,7 @@
             android:layout_marginTop="12dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textAppearance="@style/Text.NextBatch.Body"
+            android:textAppearance="@style/Text.PresU.Body"
             tools:text="An app that lets students pre-order canteen food and pick it up without queueing." />
 
         <LinearLayout
