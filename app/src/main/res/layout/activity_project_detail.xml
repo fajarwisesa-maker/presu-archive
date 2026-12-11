@@ -50,7 +50,7 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="@string/app_name"
-                        android:textAppearance="@style/Text.PresU.Overline"
+                        style="@style/Text.PresU.Overline"
                         android:textColor="@color/navy_soft" />
 
                     <Button
@@ -100,7 +100,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:fontFamily="@font/space_grotesk_bold"
+                    app:fontFamily="@font/space_grotesk_bold"
                     android:letterSpacing="-0.02"
                     android:lineSpacingMultiplier="0.95"
                     android:textColor="@color/white"
@@ -127,7 +127,7 @@
                         android:id="@+id/txtYearBig"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/space_grotesk_bold"
+                        app:fontFamily="@font/space_grotesk_bold"
                         android:includeFontPadding="false"
                         android:textColor="@color/crimson_light"
                         android:textSize="44sp"
@@ -260,7 +260,7 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="8dp"
                     android:text="@string/detail_about"
-                    android:textAppearance="@style/Text.PresU.Overline" />
+                    style="@style/Text.PresU.Overline" />
 
                 <TextView
                     android:id="@+id/txtDescription"

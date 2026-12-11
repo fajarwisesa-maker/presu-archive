@@ -24,6 +24,6 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textAppearance="@style/Text.PresU.Title"
+        style="@style/Text.PresU.Title"
         android:textSize="18sp" />
 </LinearLayout>

@@ -127,7 +127,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
                     android:text="@string/by_category"
-                    android:textAppearance="@style/Text.PresU.Title" />
+                    style="@style/Text.PresU.Title" />
 
                 <LinearLayout
                     android:id="@+id/categoryContainer"

@@ -29,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/register_title"
-                android:textAppearance="@style/Text.PresU.Headline" />
+                style="@style/Text.PresU.Headline" />
 
             <TextView
                 android:layout_width="wrap_content"
