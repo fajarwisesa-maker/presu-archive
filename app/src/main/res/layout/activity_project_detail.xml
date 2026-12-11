@@ -19,24 +19,19 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Hero, colored by category at runtime -->
             <LinearLayout
-                android:id="@+id/hero"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero"
-                android:backgroundTint="@color/cat_tech"
+                android:background="@drawable/bg_header"
                 android:orientation="vertical"
                 android:paddingStart="@dimen/screen_padding"
                 android:paddingEnd="@dimen/screen_padding"
-                android:paddingBottom="28dp">
+                android:paddingBottom="26dp">
 
                 <LinearLayout
                     android:id="@+id/heroBar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="-8dp"
-                    android:layout_marginEnd="-8dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingTop="8dp">
@@ -49,10 +44,14 @@
                         android:contentDescription="@string/back"
                         app:icon="@drawable/ic_arrow_back" />
 
-                    <Space
+                    <TextView
                         android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/app_name"
+                        android:textAppearance="@style/Text.PresU.Overline"
+                        android:textColor="@color/navy_soft" />
 
                     <Button
                         android:id="@+id/btnEdit"
@@ -61,8 +60,7 @@
                         android:layout_height="wrap_content"
                         android:contentDescription="@string/edit"
                         android:visibility="gone"
-                        app:icon="@drawable/ic_edit"
-                        tools:visibility="visible" />
+                        app:icon="@drawable/ic_edit" />
 
                     <Button
                         android:id="@+id/btnDelete"
@@ -72,80 +70,68 @@
                         android:contentDescription="@string/delete"
                         android:visibility="gone"
                         app:icon="@drawable/ic_delete"
-                        app:iconTint="@color/error"
-                        tools:visibility="visible" />
+                        app:iconTint="@color/crimson" />
+
                 </LinearLayout>
 
-                <FrameLayout
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_rounded"
-                    android:backgroundTint="@color/white_20">
-
-                    <ImageView
-                        android:id="@+id/imgCategory"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        app:tint="@color/white"
-                        tools:src="@drawable/ic_cat_tech" />
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/txtCategory"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:letterSpacing="0.1"
-                    android:textAllCaps="true"
-                    android:textColor="@color/white_70"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    tools:text="Technology &amp; App" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtCategory"
+                        style="@style/Tag"
+                        tools:text="Technology &amp; App" />
+
+                    <TextView
+                        android:id="@+id/txtAward"
+                        style="@style/Tag"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="@color/gold_bg"
+                        android:text="@string/award_label"
+                        android:textColor="@color/gold_text"
+                        android:visibility="gone" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/txtTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/space_grotesk_bold"
+                    android:letterSpacing="-0.02"
+                    android:lineSpacingMultiplier="0.95"
                     android:textColor="@color/white"
-                    android:textSize="26sp"
-                    android:textStyle="bold"
-                    tools:text="SmartCanteen: queue-free ordering" />
-
-                <TextView
-                    android:id="@+id/txtMeta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/white_70"
-                    android:textSize="14sp"
-                    tools:text="by Fajar · Entrepreneurship class" />
+                    android:textSize="36sp"
+                    tools:text="Cyber Escape Room" />
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
+                    android:gravity="bottom"
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/txtVisibility"
-                        style="@style/Pill"
-                        android:backgroundTint="@color/white_20"
-                        android:textColor="@color/white"
-                        tools:text="Public" />
+                        android:id="@+id/txtOwner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/navy_soft"
+                        android:textSize="14sp"
+                        tools:text="by Fajar Wisesa" />
 
                     <TextView
-                        android:id="@+id/txtAward"
-                        style="@style/Pill"
-                        android:layout_marginStart="6dp"
-                        android:backgroundTint="@color/accent_light"
-                        android:text="@string/award_label"
-                        android:textColor="@color/accent_dark"
-                        android:visibility="gone"
-                        tools:visibility="visible" />
+                        android:id="@+id/txtYearBig"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_bold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/crimson_light"
+                        android:textSize="44sp"
+                        tools:text="’26" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -154,68 +140,137 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/screen_padding">
+                android:paddingStart="@dimen/screen_padding"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/screen_padding"
+                android:paddingBottom="24dp">
 
-                <!-- Stat tiles -->
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    style="@style/InfoRow">
 
-                    <include
-                        android:id="@+id/tileStage"
-                        layout="@layout/view_stat_tile" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_stage"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
 
-                    <Space
-                        android:layout_width="10dp"
-                        android:layout_height="0dp" />
-
-                    <include
-                        android:id="@+id/tileTeam"
-                        layout="@layout/view_stat_tile" />
-
-                    <Space
-                        android:layout_width="10dp"
-                        android:layout_height="0dp" />
-
-                    <include
-                        android:id="@+id/tileYear"
-                        layout="@layout/view_stat_tile" />
+                    <TextView
+                        android:id="@+id/txtStage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/outline_light" />
+
+                <LinearLayout
+                    style="@style/InfoRow">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_team"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/txtTeam"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/outline_light" />
+
+                <LinearLayout
+                    android:id="@+id/rowCourse"
+                    style="@style/InfoRow">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_course"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/txtCourse"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/outline_light" />
+
+                <LinearLayout
+                    style="@style/InfoRow">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_visibility"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/txtVisibility"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@color/navy" />
+
                 <TextView
-                    style="@style/FormLabel"
-                    android:layout_marginTop="24dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
                     android:text="@string/detail_about"
-                    android:textSize="16sp" />
+                    android:textAppearance="@style/Text.PresU.Overline" />
 
                 <TextView
                     android:id="@+id/txtDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="@style/Text.PresU.Body"
+                    android:lineSpacingMultiplier="1.2"
+                    android:textColor="@color/text_primary"
                     android:textIsSelectable="true"
                     android:textSize="15sp"
                     tools:text="Long description" />
-
-                <TextView
-                    android:id="@+id/labelCourse"
-                    style="@style/FormLabel"
-                    android:layout_marginTop="20dp"
-                    android:text="@string/detail_course"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:id="@+id/txtCourse"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:drawablePadding="8dp"
-                    android:gravity="center_vertical"
-                    android:textAppearance="@style/Text.PresU.Body"
-                    android:textSize="15sp"
-                    app:drawableStartCompat="@drawable/ic_book"
-                    app:drawableTint="@color/text_secondary"
-                    tools:text="Entrepreneurship class" />
             </LinearLayout>
 
             <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -228,7 +283,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Action bar: implicit Intents -->
     <LinearLayout
         android:id="@+id/actionBar"
         android:layout_width="match_parent"
@@ -251,6 +305,7 @@
 
         <Button
             android:id="@+id/btnOpenLink"
+            style="@style/Widget.PresU.Button.Crimson"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"

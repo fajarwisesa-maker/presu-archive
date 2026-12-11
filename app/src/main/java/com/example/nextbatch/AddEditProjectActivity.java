@@ -26,11 +26,7 @@ import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Calendar;
 
-/**
- * Form to add a new project, or edit one when started with EXTRA_PROJECT_ID.
- */
 public class AddEditProjectActivity extends BaseActivity {
-
     public static final String EXTRA_PROJECT_ID = "extra_project_id";
 
     private TextInputLayout layoutTitle, layoutDescription, layoutYear, layoutLink;
@@ -45,7 +41,7 @@ public class AddEditProjectActivity extends BaseActivity {
     private LinearProgressIndicator progress;
 
     private final FirestoreRepository repository = new FirestoreRepository();
-    private String projectId; // null when adding
+    private String projectId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,7 +69,6 @@ public class AddEditProjectActivity extends BaseActivity {
             }
         });
 
-        // SeekBar progress 0..9 means a team of 1..10 people
         updateTeamLabel(seekTeam.getProgress());
         seekTeam.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -126,7 +121,6 @@ public class AddEditProjectActivity extends BaseActivity {
                 : getString(R.string.team_size_value, people));
     }
 
-    /** Edit mode: read the project once and fill the form. */
     private void loadProject() {
         setLoading(true);
         repository.getProject(projectId)
@@ -163,7 +157,7 @@ public class AddEditProjectActivity extends BaseActivity {
 
     private void save() {
         ProjectModel project = readForm();
-        if (project == null) return; // validation failed
+        if (project == null) return;
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
@@ -171,10 +165,6 @@ public class AddEditProjectActivity extends BaseActivity {
             return;
         }
 
-        // Firestore saves the change on the phone first and uploads it in the background.
-        // We don't wait for the server, so saving is instant even on a slow or offline
-        // connection; the lists show the new data right away through their listeners.
-        // A rejected write (e.g. security rules) is only logged, because this screen is closed by then.
         if (projectId == null) {
             String ownerName = Prefs.getUserName(this);
             if (ownerName.isEmpty()) ownerName = user.getEmail();
@@ -188,7 +178,6 @@ public class AddEditProjectActivity extends BaseActivity {
         }
     }
 
-    /** Validates every field. Returns null and shows errors when something is wrong. */
     private ProjectModel readForm() {
         layoutTitle.setError(null);
         layoutDescription.setError(null);

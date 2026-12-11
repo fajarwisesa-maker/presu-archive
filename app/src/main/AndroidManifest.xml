@@ -13,7 +13,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PresU">
 
-        <!-- Launcher: the app starts here -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"

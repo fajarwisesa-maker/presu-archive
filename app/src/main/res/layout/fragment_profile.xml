@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Gradient header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,7 +30,7 @@
                 android:background="@drawable/bg_circle"
                 android:backgroundTint="@color/white"
                 android:gravity="center"
-                android:textColor="@color/brand_primary"
+                android:textColor="@color/navy"
                 android:textSize="30sp"
                 android:textStyle="bold"
                 tools:text="FI" />
@@ -51,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/white_70"
+                android:textColor="@color/navy_soft"
                 android:textSize="14sp"
                 tools:text="fajar@campus.ac.id" />
 
@@ -64,7 +63,7 @@
                 <TextView
                     android:id="@+id/txtProgram"
                     style="@style/Pill"
-                    android:backgroundTint="@color/white_20"
+                    android:backgroundTint="@color/white_15"
                     android:drawablePadding="6dp"
                     android:textColor="@color/white"
                     app:drawableStartCompat="@drawable/ic_school"
@@ -75,13 +74,12 @@
                     android:id="@+id/txtRole"
                     style="@style/Pill"
                     android:layout_marginStart="6dp"
-                    android:backgroundTint="@color/white_20"
+                    android:backgroundTint="@color/white_15"
                     android:textColor="@color/white"
                     tools:text="Student · Semester 4" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Stat tiles -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -111,7 +109,6 @@
                 layout="@layout/view_stat_tile" />
         </LinearLayout>
 
-        <!-- Breakdown by category -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

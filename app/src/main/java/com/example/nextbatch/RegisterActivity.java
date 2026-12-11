@@ -25,12 +25,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-/**
- * Registration form. This screen contains every component the project brief asks for:
- * text input, password input, Spinner, RadioButton, CheckBox, SeekBar and Button.
- */
 public class RegisterActivity extends BaseActivity {
-
     private TextInputLayout layoutName, layoutEmail, layoutPassword, layoutConfirm;
     private TextInputEditText inputName, inputEmail, inputPassword, inputConfirm;
     private Spinner spinnerProgram;
@@ -98,7 +93,6 @@ public class RegisterActivity extends BaseActivity {
     }
 
     private void setupRoleAndSemester() {
-        // SeekBar progress is 0..13, shown to the user as semester 1..14
         updateSemesterLabel(seekSemester.getProgress());
         seekSemester.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -115,7 +109,6 @@ public class RegisterActivity extends BaseActivity {
             }
         });
 
-        // Alumni have finished studying, so the label changes to "Last semester taken"
         radioRole.setOnCheckedChangeListener((group, checkedId) ->
                 txtSemesterLabel.setText(checkedId == R.id.radioAlumni
                         ? R.string.last_semester : R.string.current_semester));
@@ -146,7 +139,6 @@ public class RegisterActivity extends BaseActivity {
             layoutEmail.setError(getString(R.string.error_email));
             valid = false;
         } else if (!isPresUnivEmail(email)) {
-            // Only President University students and staff can join the archive
             layoutEmail.setError(getString(R.string.error_campus_email));
             valid = false;
         }
@@ -184,7 +176,6 @@ public class RegisterActivity extends BaseActivity {
                 .addOnFailureListener(this::showError);
     }
 
-    /** After the account is created, store the profile in Firestore at users/{uid}. */
     private void saveProfile(FirebaseUser firebaseUser, UserModel user) {
         if (firebaseUser == null) {
             setLoading(false);
@@ -212,7 +203,6 @@ public class RegisterActivity extends BaseActivity {
         btnRegister.setEnabled(!loading);
     }
 
-    /** True for ...@president.ac.id and ...@student.president.ac.id addresses. */
     private static boolean isPresUnivEmail(String email) {
         String e = email.toLowerCase();
         return e.endsWith("@president.ac.id") || e.endsWith(".president.ac.id");

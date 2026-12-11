@@ -25,7 +25,7 @@
                 android:layout_height="64dp"
                 android:layout_marginTop="40dp"
                 android:background="@drawable/bg_rounded"
-                android:backgroundTint="@color/brand_primary">
+                android:backgroundTint="@color/navy">
 
                 <ImageView
                     android:layout_width="40dp"

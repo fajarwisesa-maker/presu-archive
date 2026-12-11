@@ -32,9 +32,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Profile tab: who you are, your project stats, and logout. */
 public class ProfileFragment extends Fragment {
-
     private final FirestoreRepository repository = new FirestoreRepository();
     private ListenerRegistration userRegistration, projectsRegistration;
 
@@ -63,7 +61,6 @@ public class ProfileFragment extends Fragment {
         tileAwards = view.findViewById(R.id.tileAwards);
         categoryContainer = view.findViewById(R.id.categoryContainer);
 
-        // Show cached values right away, Firestore fills in the rest
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         showName(Prefs.getUserName(requireContext()));
         txtEmail.setText(user != null ? user.getEmail() : "");
@@ -121,7 +118,7 @@ public class ProfileFragment extends Fragment {
 
     private void showStats(List<ProjectModel> projects) {
         int publicCount = 0, awards = 0;
-        // Count per category, keeping the standard category order
+
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (String c : CategoryStyle.ALL) counts.put(c, 0);
         for (ProjectModel p : projects) {
@@ -174,7 +171,7 @@ public class ProfileFragment extends Fragment {
     private void logout() {
         FirebaseAuth.getInstance().signOut();
         Prefs.clearUser(requireContext());
-        // Clear the back stack so Back cannot return into the app after logging out
+
         Intent intent = new Intent(requireContext(), LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);

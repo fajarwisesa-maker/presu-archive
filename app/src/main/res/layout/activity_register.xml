@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  REQUIRED FORM: text input, password input, Spinner, RadioButton, CheckBox, SeekBar and Button
-  all appear on this screen.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -44,7 +40,6 @@
                 android:textAppearance="@style/Text.PresU.Body"
                 android:textSize="16sp" />
 
-            <!-- 1. Text input -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutName"
                 android:layout_width="match_parent"
@@ -78,7 +73,6 @@
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 2. Password input -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutPassword"
                 android:layout_width="match_parent"
@@ -114,7 +108,6 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 3. Selection (Spinner) -->
             <TextView
                 style="@style/FormLabel"
                 android:text="@string/study_program" />
@@ -138,7 +131,6 @@
                 android:textSize="12sp"
                 android:visibility="gone" />
 
-            <!-- 4. Radio buttons -->
             <TextView
                 style="@style/FormLabel"
                 android:text="@string/i_am" />
@@ -169,7 +161,6 @@
                     android:textSize="16sp" />
             </RadioGroup>
 
-            <!-- 6. SeekBar -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -189,8 +180,8 @@
                 <TextView
                     android:id="@+id/txtSemesterValue"
                     style="@style/Pill"
-                    android:backgroundTint="@color/brand_primary_light"
-                    android:textColor="@color/brand_primary"
+                    android:backgroundTint="@color/navy_light"
+                    android:textColor="@color/navy"
                     tools:text="Semester 4" />
             </LinearLayout>
 
@@ -200,7 +191,6 @@
                 android:max="13"
                 android:progress="3" />
 
-            <!-- 4b. CheckBox -->
             <CheckBox
                 android:id="@+id/checkTerms"
                 android:layout_width="match_parent"
@@ -209,7 +199,6 @@
                 android:text="@string/agree_terms"
                 android:textColor="@color/text_primary" />
 
-            <!-- 5. Button -->
             <Button
                 android:id="@+id/btnRegister"
                 android:layout_width="match_parent"

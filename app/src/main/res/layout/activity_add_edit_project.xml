@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Second form: add or edit a project (text, Spinner, RadioButton, SeekBar, CheckBox, Button) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -27,7 +26,6 @@
             android:paddingEnd="@dimen/screen_padding"
             android:paddingBottom="24dp">
 
-            <!-- ===== Basics ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -149,7 +147,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Details ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -220,8 +217,8 @@
                         <TextView
                             android:id="@+id/txtTeamValue"
                             style="@style/Pill"
-                            android:backgroundTint="@color/brand_primary_light"
-                            android:textColor="@color/brand_primary"
+                            android:backgroundTint="@color/navy_light"
+                            android:textColor="@color/navy"
                             tools:text="4 people" />
                     </LinearLayout>
 
@@ -257,7 +254,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Resources ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -294,7 +290,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Save bar pinned to the bottom -->
     <LinearLayout
         android:id="@+id/saveBar"
         android:layout_width="match_parent"

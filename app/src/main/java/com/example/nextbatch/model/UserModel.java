@@ -5,18 +5,14 @@ import com.google.firebase.firestore.ServerTimestamp;
 
 import java.util.Date;
 
-/**
- * One registered student. Stored in Firestore at users/{uid}.
- * Firestore needs the empty constructor and getters/setters to convert documents to objects.
- */
 public class UserModel {
     @DocumentId
     private String uid;
     private String name;
     private String email;
     private String studyProgram;
-    private String role;      // "Student" or "Alumni"
-    private int semester;     // 1 - 14
+    private String role;
+    private int semester;
     @ServerTimestamp
     private Date createdAt;
 

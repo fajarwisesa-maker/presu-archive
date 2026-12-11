@@ -11,14 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-/**
- * Parent of every Activity in PresU Archive.
- * 1) Logs each lifecycle callback to Logcat (filter by tag "PresULifecycle") - Week 2.
- * 2) Turns on edge-to-edge and pads the root view so content is not hidden
- *    behind the status bar or navigation bar (same code as the Empty Views Activity template).
- */
 public abstract class BaseActivity extends AppCompatActivity {
-
     protected static final String LIFECYCLE_TAG = "PresULifecycle";
 
     private String name() {
@@ -32,7 +25,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         Log.d(LIFECYCLE_TAG, name() + " onCreate");
     }
 
-    /** Pads the given root view by the system bar sizes. */
     protected void applySystemBarPadding(View root) {
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
@@ -42,11 +34,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         });
     }
 
-    /**
-     * For screens with a white bar pinned to the bottom: the root is padded at the top,
-     * and the bottom bar itself grows under the navigation bar / keyboard, so its
-     * white background reaches the screen edge.
-     */
     protected void applySystemBarPadding(View root, View bottomBar) {
         int barBottom = bottomBar.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {

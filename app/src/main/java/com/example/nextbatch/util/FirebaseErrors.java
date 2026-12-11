@@ -8,9 +8,7 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 
-/** Turns Firebase exceptions into short messages a student can understand. */
 public final class FirebaseErrors {
-
     private FirebaseErrors() {
     }
 
