@@ -11,8 +11,9 @@
 
     <!-- Login -->
     <string name="login_title">Welcome back</string>
-    <string name="login_subtitle">Log in to browse and archive campus projects.</string>
-    <string name="email">Campus email</string>
+    <string name="login_subtitle">Log in to browse and archive President University projects.</string>
+    <string name="email">PresUniv email</string>
+    <string name="email_helper">Use your @student.president.ac.id or @president.ac.id email.</string>
     <string name="password">Password</string>
     <string name="remember_email">Remember my email</string>
     <string name="login">Log in</string>
@@ -38,6 +39,7 @@
     <string name="login_link">Log in</string>
     <string name="error_name">Please enter your full name (at least 3 letters).</string>
     <string name="error_email">Please enter a valid email address.</string>
+    <string name="error_campus_email">Please use your President University email (…@president.ac.id).</string>
     <string name="error_password">Password must be at least 6 characters.</string>
     <string name="error_confirm">Passwords do not match.</string>
     <string name="error_program">Please choose your study program.</string>
@@ -54,7 +56,7 @@
 
     <!-- Explore -->
     <string name="hello_user">Hi, %1$s</string>
-    <string name="explore_title">Projects from every batch</string>
+    <string name="explore_title">PresUniv projects, every batch</string>
     <string name="search_hint">Search title, course, or maker</string>
     <string name="category_all">All</string>
     <plurals name="project_count">

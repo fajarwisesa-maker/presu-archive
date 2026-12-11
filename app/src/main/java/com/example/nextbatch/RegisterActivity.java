@@ -145,6 +145,10 @@ public class RegisterActivity extends BaseActivity {
         if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             layoutEmail.setError(getString(R.string.error_email));
             valid = false;
+        } else if (!isPresUnivEmail(email)) {
+            // Only President University students and staff can join the archive
+            layoutEmail.setError(getString(R.string.error_campus_email));
+            valid = false;
         }
         if (password.length() < 6) {
             layoutPassword.setError(getString(R.string.error_password));
@@ -206,6 +210,12 @@ public class RegisterActivity extends BaseActivity {
     private void setLoading(boolean loading) {
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);
         btnRegister.setEnabled(!loading);
+    }
+
+    /** True for ...@president.ac.id and ...@student.president.ac.id addresses. */
+    private static boolean isPresUnivEmail(String email) {
+        String e = email.toLowerCase();
+        return e.endsWith("@president.ac.id") || e.endsWith(".president.ac.id");
     }
 
     private static String text(TextInputEditText input) {
